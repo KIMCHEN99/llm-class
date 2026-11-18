@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="290" viewBox="0 0 1120 290" role="img" aria-labelledby="title desc">
-<title id="title">LLM class · 모델 실험 보고서</title><desc id="desc">Vanilla RNN의 입력, 은닉 상태, 다음 토큰 점수를 잇는 표지 그림.</desc>
+<title id="title">LLM class · 모델 실험 보고서</title><desc id="desc">수업 과목의 모델 분석과 실험 보고서 표지.</desc>
 <g font-family="'Malgun Gothic','Noto Sans KR',system-ui,sans-serif"><defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#101e36"/><stop offset="1" stop-color="#0a1324"/></linearGradient><pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0H0V34" fill="none" stroke="#96bdff" opacity=".16"/></pattern></defs>
 <rect x="0" y="0" width="1120" height="290" rx="24" fill="url(#bg)" stroke="#2b426a"/><rect x="0" y="0" width="1120" height="290" rx="24" fill="url(#grid)" stroke="none"/>
-<path d="M55 52L111 52" stroke="#67efcc" stroke-width="4" fill="none" /><text x="130" y="59" fill="#67efcc" font-size="19" font-weight="700" letter-spacing="2">MODEL LAB  /  2026</text>
-<text x="53" y="137" fill="#f5f8ff" font-size="68" font-weight="800" letter-spacing="2">LLM CLASS</text><text x="56" y="192" fill="#dce9ff" font-size="28" font-weight="700" >수식에서 코드로, 코드에서 실험으로</text>
+<path d="M55 52L111 52" stroke="#67efcc" stroke-width="4" fill="none" /><text x="130" y="59" fill="#67efcc" font-size="19" font-weight="700" letter-spacing="2">2026 · 기말 프로젝트</text>
+<text x="53" y="137" fill="#f5f8ff" font-size="68" font-weight="800" letter-spacing="2">LLM CLASS</text><text x="56" y="192" fill="#dce9ff" font-size="28" font-weight="700" >수업 코드 분석과 실험 기록</text>
 <text x="56" y="233" fill="#a9bad7" font-size="21" font-weight="500" >Vanilla RNN · LSTM · BERT</text>
 <rect x="722" y="75" width="332" height="146" rx="17" fill="#11233c" stroke="#355983"/>
 <path d="M751 150L1024 150" stroke="#3e648d" stroke-width="2" fill="none" />

@@ -4,6 +4,9 @@
 
 코드 셀만 위에서부터 C01~C13으로 셉니다. **줄 번호는 셀 내부 기준**이며, 번호를 누르면 GitHub 원본의 해당 줄이 열립니다. 실행에 쓰이는 줄을 설명했습니다. C02의 여러 줄 문자열은 한 항목으로 묶었습니다.
 
+> [!NOTE]
+> 수업 수식에서 $W_x$는 `U`, $W_h$는 `W`입니다. 원본 `feedforward`는 은닉 편향 $b_h$를 생략합니다. [숫자를 넣어 확인한 결과](README.md#4-실제로-출력해-본-숫자)
+
 <details>
 <summary><strong>C01 · 라이브러리</strong></summary>
 
@@ -45,8 +48,8 @@
 | 줄 | 코드에서 찾을 표현 | 하는 일 |
 | --- | --- | --- |
 | [L01](https://github.com/jiyeonlee-2930/HandsOn-LLM/blob/6e44ef82f81cef42758add0756568f380d8627a6/VanillaRNN.ipynb#L80) | `init_weights` | 은닉 크기와 사전 크기에 맞춰 행렬을 만듭니다. |
-| [L02](https://github.com/jiyeonlee-2930/HandsOn-LLM/blob/6e44ef82f81cef42758add0756568f380d8627a6/VanillaRNN.ipynb#L81) | `U` | 입력 변환입니다. 모양은 100×42입니다. |
-| [L03](https://github.com/jiyeonlee-2930/HandsOn-LLM/blob/6e44ef82f81cef42758add0756568f380d8627a6/VanillaRNN.ipynb#L82) | `W` | 이전 은닉 상태의 변환입니다. 모양은 100×100입니다. |
+| [L02](https://github.com/jiyeonlee-2930/HandsOn-LLM/blob/6e44ef82f81cef42758add0756568f380d8627a6/VanillaRNN.ipynb#L81) | `U` | 수식의 $W_x$입니다. 현재 단어를 은닉 차원으로 변환하며 100×42입니다. |
+| [L03](https://github.com/jiyeonlee-2930/HandsOn-LLM/blob/6e44ef82f81cef42758add0756568f380d8627a6/VanillaRNN.ipynb#L82) | `W` | 수식의 $W_h$입니다. 이전 은닉 상태를 변환하며 100×100입니다. |
 | [L04](https://github.com/jiyeonlee-2930/HandsOn-LLM/blob/6e44ef82f81cef42758add0756568f380d8627a6/VanillaRNN.ipynb#L83) | `V` | 현재 상태를 후보 점수로 바꿉니다. 모양은 42×100입니다. |
 | [L05](https://github.com/jiyeonlee-2930/HandsOn-LLM/blob/6e44ef82f81cef42758add0756568f380d8627a6/VanillaRNN.ipynb#L84) | `return U,W,V` | 초기 행렬 세 개를 반환합니다. 각 행렬은 무작위 값에 0.01을 곱해 시작합니다. |
 
@@ -64,7 +67,7 @@
 | [L05](https://github.com/jiyeonlee-2930/HandsOn-LLM/blob/6e44ef82f81cef42758add0756568f380d8627a6/VanillaRNN.ipynb#L99) | `range(seq_len)` | 원본 설정에 따라 세 토큰을 읽습니다. |
 | [L06](https://github.com/jiyeonlee-2930/HandsOn-LLM/blob/6e44ef82f81cef42758add0756568f380d8627a6/VanillaRNN.ipynb#L100) | `np.zeros` | 후보 수 42개의 원핫 칸을 모두 0으로 만듭니다. |
 | [L07](https://github.com/jiyeonlee-2930/HandsOn-LLM/blob/6e44ef82f81cef42758add0756568f380d8627a6/VanillaRNN.ipynb#L101) | `inputs[i]` | 현재 단어의 ID에 해당하는 칸을 1로 바꿉니다. |
-| [L08](https://github.com/jiyeonlee-2930/HandsOn-LLM/blob/6e44ef82f81cef42758add0756568f380d8627a6/VanillaRNN.ipynb#L102) | `hs[i]` | 입력 변환과 이전 상태 변환을 더한 뒤 tanh로 현재 상태를 계산합니다. |
+| [L08](https://github.com/jiyeonlee-2930/HandsOn-LLM/blob/6e44ef82f81cef42758add0756568f380d8627a6/VanillaRNN.ipynb#L102) | `hs[i]` | `U @ xs[i]`와 `W @ hs[i - 1]`을 더하고 tanh를 적용합니다. 수식에서 은닉 편향을 0으로 둔 계산입니다. |
 | [L09](https://github.com/jiyeonlee-2930/HandsOn-LLM/blob/6e44ef82f81cef42758add0756568f380d8627a6/VanillaRNN.ipynb#L103) | `ys[i]` | 현재 은닉 상태에서 후보별 점수 42개를 만듭니다. |
 | [L10](https://github.com/jiyeonlee-2930/HandsOn-LLM/blob/6e44ef82f81cef42758add0756568f380d8627a6/VanillaRNN.ipynb#L104) | `ps[i]` | 각 후보의 exp를 전체 exp 합으로 나눕니다. |
 | [L11](https://github.com/jiyeonlee-2930/HandsOn-LLM/blob/6e44ef82f81cef42758add0756568f380d8627a6/VanillaRNN.ipynb#L105) | `targets[i]` | 정답 후보 확률에 −log를 적용해 손실에 더합니다. |

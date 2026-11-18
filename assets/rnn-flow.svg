@@ -1,4 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="415" viewBox="0 0 1120 415" role="img" aria-labelledby="title desc">
-<title id="title">RNN 한 시점의 계산</title><desc id="desc">현재 토큰 x와 이전 은닉 상태를 합산해 현재 은닉 상태를 얻고, 출력 점수와 확률을 구합니다.</desc>
-<g font-family="'Malgun Gothic','Noto Sans KR',system-ui,sans-serif"><defs><marker id="arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 6L0 11" fill="none" stroke="#8ca8d4" stroke-width="1.8"/></marker></defs><rect x="0" y="0" width="1120" height="415" rx="22" fill="#0b1324" stroke="#2b426a"/><text x="40" y="57" fill="#f3f7ff" font-size="37" font-weight="800" >RNN의 한 시점</text><text x="40" y="94" fill="#a9bad7" font-size="23" font-weight="500" >‘나라의’를 읽고 다음 단어의 후보를 점수로 계산합니다.</text><rect x="39" y="125" width="246" height="89" rx="16" fill="#131f35" stroke="#2b426a"/><text x="59" y="159" fill="#8ccaff" font-size="23" font-weight="720" >현재 입력</text><text x="59" y="192" fill="#dbe7fa" font-size="26" font-weight="500" >xₜ  →  Uxₜ</text><rect x="39" y="245" width="246" height="89" rx="16" fill="#131f35" stroke="#2b426a"/><text x="59" y="280" fill="#67efcc" font-size="23" font-weight="720" >이전 은닉 상태</text><text x="59" y="312" fill="#dbe7fa" font-size="25" font-weight="500" >hₜ₋₁  →  Whₜ₋₁</text><path d="M285 170H317V224H350M285 289H317V224" fill="none" stroke="#8ca8d4" stroke-width="2" marker-end="url(#arrow)"/><rect x="351" y="179" width="300" height="99" rx="16" fill="#153144" stroke="#488b91"/><text x="371" y="215" fill="#67efcc" font-size="25" font-weight="750" >현재 은닉 상태 hₜ</text><text x="371" y="253" fill="#dbe7fa" font-size="25" font-weight="500" >tanh(Uxₜ + Whₜ₋₁)</text><path d="M651 229L698 229" stroke="#8ca8d4" stroke-width="2" fill="none" marker-end="url(#arrow)"/><rect x="699" y="150" width="363" height="158" rx="16" fill="#131f35" stroke="#2b426a"/><text x="721" y="190" fill="#ffcc88" font-size="25" font-weight="750" >다음 단어 후보</text><text x="721" y="231" fill="#dbe7fa" font-size="24" font-weight="500" >점수   zₜ = Vhₜ</text><text x="721" y="270" fill="#dbe7fa" font-size="23" font-weight="500" >확률   pₜ = softmax(zₜ)</text><path d="M500 278V362H642" fill="none" stroke="#67efcc" stroke-width="2" marker-end="url(#arrow)"/><text x="664" y="370" fill="#67efcc" font-size="23" font-weight="700" >hₜ는 다음 시점으로 전달</text></g>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="418" viewBox="0 0 1120 418" role="img" aria-labelledby="title desc">
+<title id="title">Vanilla RNN에서 한 단어를 읽을 때</title>
+<desc id="desc">현재 입력에 U, 이전 은닉 상태에 W를 곱해 더합니다. 수업 코드에서 은닉 편향은 0으로 볼 수 있습니다. tanh를 거친 은닉 상태에 V를 곱해 다음 단어 점수를 구합니다.</desc>
+<defs><marker id="arrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L11 6L1 11" fill="none" stroke="#8ea4c7" stroke-width="1.8"/></marker></defs>
+<rect x="1" y="1" width="1118" height="416" rx="18" fill="#101a2b" stroke="#354869"/>
+<g font-family="'Malgun Gothic','Noto Sans KR',system-ui,sans-serif" fill="#e7eefb">
+  <text x="40" y="56" font-size="34" font-weight="750">Vanilla RNN에서 한 단어를 읽을 때</text>
+  <text x="42" y="96" font-size="22" fill="#aebed7">원본 코드에서 Wₓ는 U, Wₕ는 W입니다.</text>
+
+  <rect x="42" y="127" width="256" height="83" rx="13" fill="#17293f" stroke="#395772"/>
+  <text x="60" y="158" font-size="20" font-weight="700" fill="#9cd6ff">현재 단어 xₜ</text>
+  <text x="60" y="189" font-size="26">Wₓxₜ  →  U @ x</text>
+
+  <rect x="42" y="242" width="256" height="83" rx="13" fill="#17293f" stroke="#395772"/>
+  <text x="60" y="273" font-size="20" font-weight="700" fill="#9cd6ff">이전 상태 hₜ₋₁</text>
+  <text x="60" y="304" font-size="19">Wₕhₜ₋₁  →  W @ h_prev</text>
+
+  <path d="M298 168H331V226M298 283H331V226" stroke="#8ea4c7" stroke-width="2" fill="none"/>
+  <path d="M331 226H370" stroke="#8ea4c7" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+
+  <rect x="373" y="157" width="363" height="138" rx="13" fill="#183236" stroke="#448379"/>
+  <text x="393" y="193" font-size="20" font-weight="700" fill="#9af1d4">현재 은닉 상태 hₜ</text>
+  <text x="393" y="230" font-size="22">tanh(U @ x + W @ h_prev)</text>
+  <text x="393" y="266" font-size="19" fill="#c6e0dd">bₕ는 생략되어 0으로 계산</text>
+
+  <path d="M736 226H776" stroke="#8ea4c7" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <rect x="779" y="157" width="300" height="138" rx="13" fill="#1d2a39" stroke="#596273"/>
+  <text x="799" y="193" font-size="20" font-weight="700" fill="#ffd49e">다음 단어 후보</text>
+  <text x="799" y="230" font-size="25">점수 zₜ = V @ hₜ</text>
+  <text x="799" y="265" font-size="23">확률 pₜ = softmax(zₜ)</text>
+
+  <path d="M556 295V359H662" stroke="#8ea4c7" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <text x="671" y="366" font-size="20" fill="#c2d5ef">hₜ를 다음 위치의 이전 상태로 넘김</text>
+</g>
 </svg>
