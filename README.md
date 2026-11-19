@@ -1,23 +1,20 @@
-![LLM Class 기말 프로젝트 표지](assets/llm-class.svg)
+<p align="center"><img src="assets/llm-class.svg" alt="LLM CLASS · 수업 수식에서 실행과 실험까지" width="100%"></p>
 
-# LLM 기말 프로젝트
+# 수식에서 코드로, 코드에서 실험으로
 
-수업 노트북의 코드가 어떤 수식을 계산하는지 정리하고, 수정한 부분은 원본과 비교했다. 제출 기한은 **2026년 12월 15일**이다.
+RNN·LSTM·BERT 수업 예제를 직접 읽고, 수정한 이유와 실행 결과를 정리하는 학습 저장소다. **현재는 Vanilla RNN 분석과 실험부터 정리했다.**
 
-| 모델 | 내용 | 진행 |
-| --- | --- | --- |
-| **Vanilla RNN** | 현재 입력과 이전 은닉 상태가 다음 단어 예측에 쓰이는 과정 | [보고서](models/rnn/README.md) · [원본 줄별 해설](models/rnn/source-walkthrough.md) |
-| LSTM | 세 게이트와 셀 상태가 기억을 갱신하는 과정 | 다음 분석 |
-| BERT | 사전학습 모델로 한국어 질문을 분류하는 과정 | 예정 |
+| 학습 단계 | 자료 | 상태 |
+| :--- | :--- | :--- |
+| **01 · Vanilla RNN** | [수식과 실제 코드로 시작하기 →](models/rnn/README.md) | 분석·수정·실험 기록 |
+| 02 · LSTM | RNN의 기억과 셀 상태·게이트 비교 | 다음 분석 |
+| 03 · BERT | 양방향 문맥과 수업 코드 분석 | 다음 분석 |
+| 04 · 개인 챗봇 | 코드 분석 이후 진행 | 보류 |
 
-## RNN에서 확인한 결과
+### RNN은 이 순서로 읽으면 된다
 
-수업의 은닉 상태 수식에서 입력 가중치 **Wₓ**는 원본의 **`U`**, 순환 가중치 **Wₕ**는 **`W`**다. 원본에 생략된 은닉 편향 **bₕ**는 0으로 두고 비교했다. [순전파 계산 따라가기](models/rnn/README.md#수식과-코드)
+**[수업 수식 ↔ 원본 코드](models/rnn/README.md)** → **[원본 13개 셀의 줄별 주석](models/rnn/source-walkthrough.md)** → **[수정 전후 비교](models/rnn/changes.md)** → **[실험 결과](models/rnn/experiments.md)**
 
-![입력과 이전 상태에서 현재 은닉 상태와 다음 단어 점수를 계산하는 과정](assets/rnn-flow.svg)
+각 단계에 실제 코드를 싣고, 그래프는 저장된 실행 결과에서 만들었다. 작은 배열로 설명한 예시와 실제 측정값을 구분했다. 실행하지 않은 성능 개선은 결과로 적지 않았다.
 
-길이 256의 합성 입력으로 역전파 부분을 측정했을 때, 중첩 순회는 **416.38ms**, 한 번의 역순 순회는 **5.65ms**였다. [측정 조건과 결과](models/rnn/README.md#실험-결과) · [실행 코드](models/rnn/experiment.py)
-
-## 제출 순서
-
-코드 분석은 RNN, LSTM, BERT 순서로 진행한다. 챗봇은 코드 분석을 마친 뒤 시작한다.
+출처: [수업 원본 저장소](https://github.com/jiyeonlee-2930/HandsOn-LLM). 분석한 버전과 실행 방법은 [RNN 보고서](models/rnn/README.md)에 기록했다.

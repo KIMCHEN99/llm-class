@@ -12,9 +12,9 @@
   },
   "softmax": {
     "input": [
-      1000,
-      1001,
-      1002
+      1000.0,
+      1001.0,
+      1002.0
     ],
     "original": [
       "nan",
@@ -27,38 +27,38 @@
       0.6652409557748218
     ],
     "stable_sum": 0.9999999999999999,
-    "loss_when_target_logit_is_1000_below_max": 1000
+    "loss_when_target_logit_is_1000_below_max": 1000.0
   },
   "timing": [
     {
       "sequence_length": 16,
-      "nested_ms": 1.645200012717396,
-      "reverse_ms": 0.5001999670639634,
-      "speedup": 3.289084608250314
+      "nested_ms": 1.9011000404134393,
+      "reverse_ms": 0.4447000101208687,
+      "speedup": 4.2750168588858894
     },
     {
       "sequence_length": 32,
-      "nested_ms": 6.592400022782385,
-      "reverse_ms": 0.673700007610023,
-      "speedup": 9.78536432880442
+      "nested_ms": 7.69400002900511,
+      "reverse_ms": 0.8146999753080308,
+      "speedup": 9.443967426286072
     },
     {
       "sequence_length": 64,
-      "nested_ms": 25.62579995719716,
-      "reverse_ms": 1.4106999733485281,
-      "speedup": 18.165308315963255
+      "nested_ms": 24.221000028774142,
+      "reverse_ms": 1.308299950323999,
+      "speedup": 18.51333864438032
     },
     {
       "sequence_length": 128,
-      "nested_ms": 100.08419997757301,
-      "reverse_ms": 2.815700019709766,
-      "speedup": 35.545050707457605
+      "nested_ms": 199.5930999983102,
+      "reverse_ms": 5.721499968785793,
+      "speedup": 34.88475069251246
     },
     {
       "sequence_length": 256,
-      "nested_ms": 416.3801000104286,
-      "reverse_ms": 5.646799982059747,
-      "speedup": 73.73735590658345
+      "nested_ms": 1057.7469000127167,
+      "reverse_ms": 14.466099964920431,
+      "speedup": 73.11900944813736
     }
   ],
   "application": {

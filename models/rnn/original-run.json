@@ -1,0 +1,26 @@
+{
+  "source_commit": "6e44ef82f81cef42758add0756568f380d8627a6",
+  "numpy_seed": 13,
+  "python_hash_seed": "13",
+  "tokens": 43,
+  "vocab_size": 42,
+  "epochs": 10,
+  "hidden_size": 100,
+  "sequence_length": 3,
+  "epoch_log": [
+    "epoch 0, loss: 11.214818077519753",
+    "epoch 1, loss: 11.213555525673366",
+    "epoch 2, loss: 11.212287047787076",
+    "epoch 3, loss: 11.211007094839806",
+    "epoch 4, loss: 11.209710062881568",
+    "epoch 5, loss: 11.208390266661183",
+    "epoch 6, loss: 11.20704191281746",
+    "epoch 7, loss: 11.20565907247951",
+    "epoch 8, loss: 11.204235653116632",
+    "epoch 9, loss: 11.20276536947157"
+  ],
+  "generated_from_naraui_12_tokens": "못할 사람이 많으니라 내가 이를 위해 가엾이 여겨 새로 스물여덟 글자를 만드노니",
+  "same_weights_hidden_max_abs": 0.0,
+  "same_weights_probability_max_abs": 1.734723475976807e-17,
+  "source_backward_vs_nested_clip_max_abs": 6.938893903907228e-18
+}
