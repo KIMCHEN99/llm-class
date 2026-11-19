@@ -168,7 +168,7 @@ z_t=W_yh_t+b_y,\qquad p_t=\operatorname{softmax}(z_t),\qquad
 L=-\sum_t\ln p_t[\text{정답 ID}]
 ```
 
-원본은 손실 L을 출력하지 않지만, softmax와 분류 손실을 미분한 **`확률 − 정답 원핫`**으로 학습한다. RNN에서 본 같은 출력 오차다.
+원본은 손실 L을 출력하지 않지만, softmax와 분류 손실을 미분한 **확률 − 정답 원핫**으로 학습한다. RNN에서 본 같은 출력 오차다.
 
 ### 오차가 h 경로와 셀 경로로 돌아간다
 
