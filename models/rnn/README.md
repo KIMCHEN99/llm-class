@@ -13,7 +13,7 @@
 | **③ [수정 전후 코드](changes.md)** | 어디가 불편했는지, 어떻게 바꿨는지 |
 | **④ [실험 기록](experiments.md)** | 같은 계산인지 검산하고 속도·안정성·문맥 활용 확인 |
 
-원본: [jiyeonlee-2930/HandsOn-LLM · VanillaRNN.ipynb](https://github.com/jiyeonlee-2930/HandsOn-LLM/blob/6e44ef82f81cef42758add0756568f380d8627a6/VanillaRNN.ipynb). **C01~C13**은 원본 노트북의 코드 셀 순서다.
+원본: [jiyeonlee-2930/HandsOn-LLM · VanillaRNN.ipynb](https://github.com/jiyeonlee-2930/HandsOn-LLM/blob/6e44ef82f81cef42758add0756568f380d8627a6/VanillaRNN.ipynb). **C01–C13**은 원본 노트북의 코드 셀 순서다.
 
 ## 1. 배운 수식에서 출발하기
 
@@ -52,7 +52,7 @@ hs[i] = np.tanh(np.dot(U, xs[i]) + np.dot(W, hs[i - 1]))
 
 ## 2. 원본 코드로 입력부터 출력까지 읽기
 
-### ① 문장을 단어 ID로 바꾼다 · C02~C03
+### ① 문장을 단어 ID로 바꾼다 · C02–C03
 
 ```python
 data = re.sub('[^가-힣]', ' ', data)  # 한글 음절 외 문자를 공백으로 바꿈
@@ -71,9 +71,9 @@ xs[i] = np.zeros((vocab_size, 1))  # 단어 종류만큼 칸을 만들고 0으�
 xs[i][inputs[i]] = 1              # 지금 읽는 단어의 ID 자리만 1
 ```
 
-작은 사전이 `[나라의, 말이, 중국과]`라면 **‘말이’는 `[0, 1, 0]ᵀ`**이다. 원본에서는 사전이 42개여서 `xs[i]`는 **42행 × 1열**이다.
+작은 사전이 `[나라의, 말이, 중국과]`라면 ‘말이’는 원핫 벡터 `[0, 1, 0]ᵀ`로 표시한다. 원본에서는 사전이 42개여서 `xs[i]`는 **42행 × 1열**이다.
 
-### ③ 현재 단어와 이전 기억으로 새 기억을 만든다 · C04~C05
+### ③ 현재 단어와 이전 기억으로 새 기억을 만든다 · C04–C05
 
 ```python
 # C04: 처음에는 작은 난수로 준비하고 학습하면서 바꾼다.
@@ -163,7 +163,7 @@ ps[i] = ps[i] - output.reshape(-1, 1)  # 확률 - 정답 = 출력 점수의 기�
 delta_recent = (V.T @ ps[i]) * (1 - hs[i] ** 2)  # 은닉 계산으로 돌아가기
 ```
 
-기울기는 **“이 숫자를 조금 바꾸면 손실이 얼마나 바뀌나”**를 나타낸다. `V.T`는 출력 계산을 은닉 쪽으로 거슬러 가는 데 쓰이고, `1 - hs[i] ** 2`는 `tanh`의 미분이다. ‘달라’를 틀렸다면 직전 단어뿐 아니라 그전 기억에 관여한 U·W에도 영향을 돌려보낸다. 이것이 **BPTT, 시간 역전파**다.
+기울기는 **손실이 바뀌는 방향과 크기**를 나타낸다. 쉽게 말해 ‘이 숫자를 조금 바꾸면 손실이 얼마나 바뀌나’를 계산한 값이다. `V.T`는 출력 계산을 은닉 쪽으로 거슬러 가는 데 쓰이고, `1 - hs[i] ** 2`는 `tanh`의 미분이다. ‘달라’를 틀렸다면 직전 단어뿐 아니라 그전 기억에 관여한 U·W에도 영향을 돌려보낸다. 이것이 **BPTT, 시간 역전파**다.
 
 ### ③ 기울기 반대쪽으로 가중치를 조금 옮긴다 · C12
 
@@ -183,7 +183,7 @@ W_{\text{새 값}}=W_{\text{이전 값}}-\eta\frac{\partial L}{\partial W}
 
 ## 5. 학습이 끝난 뒤에는 어떻게 문장을 만들까?
 
-원본 **C07 `predict`**의 반복문이다. 시작할 때 은닉 상태 `h`는 0이고, `x`에는 시작 단어의 원핫 벡터가 들어간다.
+원본 C07의 **`predict` 함수**에서 사용하는 반복문이다. 시작할 때 은닉 상태 `h`는 0이고, `x`에는 시작 단어의 원핫 벡터가 들어간다.
 
 ```python
 for t in range(length):
@@ -233,7 +233,7 @@ for t in range(length):
 ```bash
 python -m pip install -r models/rnn/requirements.txt
 python -m models.rnn.trace_step       # 수식에 작은 배열 대입
-python -m models.rnn.check_original   # 원본 C01~C12 실행 + 수정 식과 비교
+python -m models.rnn.check_original   # 원본 C01–C12 실행 + 수정 식과 비교
 python -m models.rnn.experiment       # 기울기·안정성·속도·문맥 활용 실험
 ```
 
