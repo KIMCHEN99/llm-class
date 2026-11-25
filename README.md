@@ -1,25 +1,57 @@
-<p align="center"><img src="assets/llm-class.svg" alt="LLM CLASS · 수업 수식에서 실행과 실험까지" width="100%"></p>
+# LLM 수업 복습 노트
 
-# 수식에서 코드로, 코드에서 실험으로
+![토큰을 읽고 다음 단어, 문장 주제, 생성 결과로 이어지는 흐름](assets/study-map.svg)
 
-수업 원본의 **실제 코드**를 읽고, 작은 숫자로 계산한 뒤 수정한 내용을 실행으로 확인했다. RNN·LSTM·BERT 모두 **개념 → 줄별 주석 → 수정 전후 → 실험 기록** 순서로 읽을 수 있다.
+예전에 이해한 내용을 잊었을 때 다시 읽는 노트다. **예시로 동작을 떠올리고 → 수식의 이름을 코드에서 찾고 → 한 줄씩 따라 읽는다.**
 
-| 모델 | 먼저 읽기 | 코드 전체 | 바꾼 이유와 코드 | 실행 결과 |
-| :--- | :--- | :--- | :--- | :--- |
-| **01 · RNN** | [수식과 코드](models/rnn/README.md) | [13개 셀 주석](models/rnn/source-walkthrough.md) | [수정 전후](models/rnn/changes.md) | [검산·실험](models/rnn/experiments.md) |
-| **02 · LSTM** | [게이트와 셀 상태](models/lstm/README.md) | [7개 셀 주석](models/lstm/source-walkthrough.md) | [수정 전후](models/lstm/changes.md) | [검산·실험](models/lstm/experiments.md) |
-| **03 · BERT** | [토큰에서 문장 분류까지](models/bert/README.md) | [6개 셀 주석](models/bert/source-walkthrough.md) | [수정 전후](models/bert/changes.md) | [실제 모델 실험](models/bert/experiments.md) |
+> [!TIP]
+> 처음이라면 **[문장이 숫자로 바뀌는 과정과 Cross-Entropy](study/start.md)**부터 읽으면 된다. 아래에서 궁금한 모델부터 골라도 된다.
 
-### 같은 ‘언어 모델 코드’여도 이번 과제의 출력은 다르다
+## 기억이 안 나는 부분부터 열기
 
-| 수업 예제 | 입력을 처리하는 방법 | 이번 코드가 내는 출력 |
-| :--- | :--- | :--- |
-| RNN | 이전 은닉 상태와 현재 단어를 합친다. | 다음 단어의 점수·확률 |
-| LSTM | h와 셀 상태를 게이트로 조절하며 읽는다. | 다음 단어의 점수·확률 |
-| BERT | 질문 안 토큰의 앞뒤 관계를 Attention으로 계산한다. | 도서관·장학금·수강신청 점수 3개 |
+### RNN · 바로 앞에 읽은 내용은 어디에 있지?
 
-각 보고서에는 학습에 쓴 자료, 평가 자료, 실행 조건과 실제 결과를 적었다. 그래프는 결과 JSON에서 만들었다. 설명용 작은 배열, 이론적 계산, 실제 측정값을 구분했다.
+‘나는 사과를’에서 **사과를** 읽을 때, 앞에서 ‘나는’을 읽어 만든 은닉 상태도 같이 사용한다.
 
-개인 챗봇은 코드 분석 다음 단계로 남겨 두었다.
+```python
+hs[i] = np.tanh(np.dot(U, xs[i]) + np.dot(W, hs[i - 1]))
+#                      지금 단어       이전 은닉 상태
+```
 
-출처: [수업 원본 저장소](https://github.com/jiyeonlee-2930/HandsOn-LLM). 보고서별로 분석한 버전과 재현 명령을 기록했다.
+**`U`는 현재 단어의 가중치, `W`는 이전 상태의 가중치, `hs[i]`는 새 상태**다.
+
+[쉬운 복습 노트 →](study/rnn.md) · [원본 13개 셀](models/rnn/source-walkthrough.md) · [수정 코드](models/rnn/changes.md) · [실행 결과](models/rnn/experiments.md)
+
+### LSTM · 이전 기억을 얼마나 남길까?
+
+이전 셀 상태가 `0.8`이고 남길 비율이 `0.5`라면 **`0.4`를 남긴다.** 새 후보를 조금 더해 이번 셀 상태를 만든다.
+
+```python
+self.CS[t] = self.F[t] * self.CS[t - 1] + self.I[t] * self.C[t]
+# 새 셀 상태      남긴 이전 기억                새로 넣은 기억
+```
+
+[쉬운 복습 노트 →](study/lstm.md) · [원본 7개 셀](models/lstm/source-walkthrough.md) · [수정 코드](models/lstm/changes.md) · [실행 결과](models/lstm/experiments.md)
+
+### BERT · 질문을 읽으면 무엇이 나올까?
+
+‘장학금은 언제 받을 수 있나요?’를 읽고 **도서관·장학금·수강신청 중 하나**를 고른다.
+
+```python
+outputs = model(**test_input)                     # 질문을 읽고 주제 점수 3개 계산
+pred = torch.argmax(outputs.logits, dim=1).item()   # 가장 큰 점수의 주제 번호
+```
+
+[쉬운 복습 노트 →](study/bert.md) · [원본 6개 셀](models/bert/source-walkthrough.md) · [수정 코드](models/bert/changes.md) · [실행 결과](models/bert/experiments.md)
+
+### GPT · 다음 토큰을 어떻게 계속 이어 붙일까?
+
+‘나는 오늘’ 뒤에 ‘학교에’를 골랐다면, 다음 계산에는 **‘나는 오늘 학교에’**가 들어간다. 수업 대화에서 질문했던 **다음 토큰, Cross-Entropy, Add & LayerNorm, Linear 두 개와 GELU**를 작은 숫자로 다시 풀었다.
+
+[GPT와 Transformer 복습 →](study/gpt.md)
+
+## 과제 코드와 실험으로 들어가기
+
+개념이 떠오르면 원본과 수정 구현, 사용한 자료, 실행 명령을 확인할 수 있다. [RNN 실험 보고서](models/rnn/README.md) · [LSTM 실험 보고서](models/lstm/README.md) · [BERT 실험 보고서](models/bert/README.md)
+
+[수업 원본 노트북](https://github.com/jiyeonlee-2930/HandsOn-LLM)
