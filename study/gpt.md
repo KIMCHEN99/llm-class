@@ -39,7 +39,7 @@ for _ in range(number_of_new_tokens):
 R = X + \operatorname{Attention}(X)
 ```
 
-예를 들어 원래 벡터가 `[2,4]`, Attention이 더할 벡터가 `[1,-1]`이면 Add 결과는 **`[3,3]`**이다. Add가 성립하려면 두 벡터의 길이가 같아야 한다.
+예를 들어 원래 벡터가 `[2,4]`, Attention이 더할 벡터가 `[1,-1]`이면 Add 결과는 `[3,3]`이다. Add가 성립하려면 두 벡터의 길이가 같아야 한다.
 
 ## 3. LayerNorm은 토큰 한 개의 벡터 안에서 평균과 분산을 구한다
 
@@ -63,11 +63,11 @@ ffn_output = linear2(activated)  # 처음 벡터 크기로 되돌림
 
 두 Linear 사이에 **GELU**를 넣어 단순한 행렬 곱만으로 표현하기 어려운 특징도 계산한다. 토큰마다 같은 FFN을 사용한다. 앞뒤 토큰의 정보를 섞는 단계는 Attention이다.
 
-예를 들어 `[2, -1]`이 첫 Linear의 결과 두 칸이라면 GELU를 적용한 값은 약 **`[1.95, -0.16]`**이다. 두 번째 Linear가 이 값들로 FFN의 출력을 만든다.
+예를 들어 `[2, -1]`이 첫 Linear의 결과 두 칸이라면 GELU를 적용한 값은 약 `[1.95, -0.16]`이다. 두 번째 Linear가 이 값들로 FFN의 출력을 만든다.
 
 ## 5. 두 덧셈을 코드에서 찾아보기
 
-아래는 수업의 **Add & Norm 순서(Post-LN)**를 풀어 쓴 개념 코드다. 질문에서 짚은 FFN의 앞뒤를 표시했다.
+아래는 수업의 **Add & Norm 순서**를 풀어 쓴 개념 코드다. 질문에서 짚은 FFN의 앞뒤를 표시했다.
 
 ```python
 after_attention = attention(x)            # 다른 토큰에서 가져온 정보
@@ -76,7 +76,7 @@ after_ffn = linear2(gelu(linear1(z)))     # 각 토큰의 특징 계산
 y = layer_norm2(z + after_ffn)            # 두 번째 Add & Norm의 입력은 z
 ```
 
-많은 GPT 계열 구현에서는 Attention과 FFN **앞에서 정규화하는 방식(Pre-LN)**도 사용한다. 모델마다 실제 블록 코드가 다르므로, 이 순서는 개념을 연결하기 위한 기준으로 쓴다. [BERT 실습에서 실제 Add와 LayerNorm 식 확인](bert.md) · [실제 BERT 블록 코드](../models/bert/README.md#3-bert-안에서는-어떤-계산을-할까)
+많은 GPT 계열 구현에서는 Attention과 FFN **앞에서 정규화하는 방식**인 Pre-LN도 사용한다. 모델마다 실제 블록 코드가 다르므로, 이 순서는 개념을 연결하기 위한 기준으로 쓴다. [BERT 실습에서 실제 Add와 LayerNorm 식 확인](bert.md) · [실제 BERT 블록 코드](../models/bert/README.md#3-bert-안에서는-어떤-계산을-할까)
 
 <details>
 <summary><strong>혼자 확인하기 · FFN의 두 번째 Linear가 처음 크기로 돌려놓는 이유는?</strong></summary>

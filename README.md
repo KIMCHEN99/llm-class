@@ -5,7 +5,7 @@
 예전에 이해한 내용을 잊었을 때 다시 읽는 노트다. **예시로 동작을 떠올리고 → 수식의 이름을 코드에서 찾고 → 한 줄씩 따라 읽는다.**
 
 > [!TIP]
-> 처음이라면 **[문장이 숫자로 바뀌는 과정과 Cross-Entropy](study/start.md)**부터 읽으면 된다. 아래에서 궁금한 모델부터 골라도 된다.
+> 처음이라면 [문장이 숫자로 바뀌는 과정과 Cross-Entropy](study/start.md)부터 읽으면 된다. 아래에서 궁금한 모델부터 골라도 된다.
 
 ## 기억이 안 나는 부분부터 열기
 
@@ -46,7 +46,7 @@ pred = torch.argmax(outputs.logits, dim=1).item()   # 가장 큰 점수의 주�
 
 ### GPT · 다음 토큰을 어떻게 계속 이어 붙일까?
 
-‘나는 오늘’ 뒤에 ‘학교에’를 골랐다면, 다음 계산에는 **‘나는 오늘 학교에’**가 들어간다. 수업 대화에서 질문했던 **다음 토큰, Cross-Entropy, Add & LayerNorm, Linear 두 개와 GELU**를 작은 숫자로 다시 풀었다.
+‘나는 오늘’ 뒤에 ‘학교에’를 골랐다면, 다음 계산에는 ‘나는 오늘 학교에’가 들어간다. 수업 대화에서 질문했던 **다음 토큰, Cross-Entropy, Add & LayerNorm, Linear 두 개와 GELU**를 작은 숫자로 다시 풀었다.
 
 [GPT와 Transformer 복습 →](study/gpt.md)
 
