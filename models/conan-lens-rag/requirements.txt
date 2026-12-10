@@ -1,0 +1,4 @@
+# 외부 Python 패키지가 필요 없다 (표준 라이브러리만 사용). Python 3.10 이상.
+# 필요한 것은 Ollama와 모델 2개뿐이다:
+#   ollama pull qwen3:1.7b
+#   ollama pull embeddinggemma

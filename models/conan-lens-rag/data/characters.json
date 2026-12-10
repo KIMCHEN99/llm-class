@@ -1,0 +1,119 @@
+[
+ {
+  "id": "haibara",
+  "name": "하이바라 아이",
+  "name_jp": "灰原哀",
+  "aliases": [
+   "하이바라",
+   "하이바라 아이",
+   "하이바라아이",
+   "아이",
+   "灰原",
+   "灰原哀",
+   "haibara",
+   "haibara ai",
+   "ai haibara",
+   "시호",
+   "미야노 시호"
+  ]
+ },
+ {
+  "id": "conan",
+  "name": "에도가와 코난",
+  "name_jp": "江戸川コナン",
+  "aliases": [
+   "코난",
+   "에도가와 코난",
+   "에도가와코난",
+   "コナン",
+   "江戸川コナン",
+   "conan",
+   "edogawa conan"
+  ]
+ },
+ {
+  "id": "amuro",
+  "name": "아무로 토오루",
+  "name_jp": "安室透",
+  "aliases": [
+   "아무로",
+   "아무로 토오루",
+   "安室透",
+   "amuro",
+   "toru amuro",
+   "후루야 레이"
+  ]
+ },
+ {
+  "id": "akai",
+  "name": "아카이 슈이치",
+  "name_jp": "赤井秀一",
+  "aliases": [
+   "아카이",
+   "아카이 슈이치",
+   "赤井秀一",
+   "akai",
+   "shuichi akai"
+  ]
+ },
+ {
+  "id": "kid",
+  "name": "괴도 키드",
+  "name_jp": "怪盗キッド",
+  "aliases": [
+   "키드",
+   "괴도 키드",
+   "괴도키드",
+   "怪盗キッド",
+   "kid",
+   "kaito kid",
+   "phantom thief kid"
+  ]
+ },
+ {
+  "id": "heiji",
+  "name": "핫토리 헤이지",
+  "name_jp": "服部平次",
+  "aliases": [
+   "헤이지",
+   "핫토리",
+   "핫토리 헤이지",
+   "服部平次",
+   "heiji",
+   "hattori heiji"
+  ]
+ },
+ {
+  "id": "ran",
+  "name": "모리 란",
+  "name_jp": "毛利蘭",
+  "aliases": [
+   "란",
+   "모리 란",
+   "모리란",
+   "毛利蘭",
+   "ran",
+   "ran mouri"
+  ]
+ },
+ {
+  "id": "gin",
+  "name": "진",
+  "name_jp": "ジン",
+  "aliases": [
+   "진",
+   "ジン",
+   "gin"
+  ]
+ },
+ {
+  "id": "vermouth",
+  "name": "베르무트",
+  "name_jp": "ベルモット",
+  "aliases": [
+   "베르무트",
+   "ベルモット",
+   "vermouth"
+  ]
+ }
+]

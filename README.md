@@ -50,8 +50,17 @@ pred = torch.argmax(outputs.logits, dim=1).item()   # 가장 큰 점수의 주�
 
 [GPT와 Transformer 복습 →](study/gpt.md)
 
+### RAG · 모델이 모르는 내 카드 자료를 답에 넣으려면?
+
+```text
+질문 → (숫자·목록이면) 데이터에서 계산
+     → (문장 자료면) 키워드 + 벡터 검색 → 근거를 프롬프트에 넣어 생성 → 근거와 대조 검증
+```
+
+[쉬운 복습 노트 →](study/rag.md) · [기존 RAG 실습 코드](models/conan-lens-rag/source-walkthrough.md) · [수정 코드](models/conan-lens-rag/changes.md) · [실행 결과](models/conan-lens-rag/experiments.md)
+
 ## 과제 코드와 실험으로 들어가기
 
-개념이 떠오르면 원본과 수정 구현, 사용한 자료, 실행 명령을 확인할 수 있다. [RNN 실험 보고서](models/rnn/README.md) · [LSTM 실험 보고서](models/lstm/README.md) · [BERT 실험 보고서](models/bert/README.md)
+개념이 떠오르면 원본과 수정 구현, 사용한 자료, 실행 명령을 확인할 수 있다. [RNN 실험 보고서](models/rnn/README.md) · [LSTM 실험 보고서](models/lstm/README.md) · [BERT 실험 보고서](models/bert/README.md) · [Conan Lens RAG 프로젝트](models/conan-lens-rag/README.md)
 
 [수업 원본 노트북](https://github.com/jiyeonlee-2930/HandsOn-LLM)
