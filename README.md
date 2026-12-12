@@ -13,7 +13,7 @@ GitHub에서 노트북을 열면 실행 결과까지 바로 볼 수 있습니다
 
 ## Conan Lens 앱 사용하기
 
-**[Conan Lens 열기](https://phd-sterling-hopefully-advertiser.trycloudflare.com)**
+**[Conan Lens 열기](https://contamination-mailed-indiana-intl.trycloudflare.com)**
 
 Conan Lens는 명탐정 코난 TCG 카드를 모으는 사람을 위한 컬렉션 앱입니다. 카드 2,462종의 도감과 내 컬렉션 관리와 카드 교환 기능이 있고 AI 화면에서는 수업에서 배운 RAG로 질문에 답합니다.
 
